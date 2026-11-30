@@ -74,14 +74,14 @@ a {
 }
 
 .button {
-    min-height: 52px;
-    padding: 0 23px;
+    min-height: 54px;
+    padding: 0 26px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     font-family: 'Helvetica Now Display';
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 700;
     line-height: 1.2;
     border: 1px solid transparent;
@@ -307,9 +307,9 @@ a {
 .why h2,
 .approach h2,
 .faqs h2 {
-    font-size: 50px;
+    font-size: 60px;
     letter-spacing: -2px;
-    line-height: 1.14;
+    line-height: 1.12;
     margin: 0;
     font-weight: 700
 }
@@ -510,7 +510,7 @@ a {
 }
 
 .why h2 {
-    font-size: 50px;
+    font-size: 60px;
     font-weight: 700;
     margin-bottom: 25px
 }
@@ -706,7 +706,7 @@ a {
 }
 
 .faqs h2 {
-    font-size: 50px;
+    font-size: 60px;
     font-weight: 700;
     margin: 22px 0 28px
 }
