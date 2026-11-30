@@ -526,7 +526,7 @@ a {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px 24px;
-    font-size: 16px
+    font-size: 19px
 }
 
 .benefits span {
@@ -561,13 +561,13 @@ a {
 .certifications span {
     border: 1px solid #555;
     padding: 10px 20px;
-    font-size: 14px
+    font-size: 17px
 }
 
 .certifications small {
     margin-left: 8px;
     color: #888;
-    font-size: 14px
+    font-size: 17px
 }
 
 .approach {
@@ -1041,7 +1041,7 @@ body {
 .accordion button {
     font-family: 'Helvetica Now Display';
     font-weight: 500;
-    font-size: 17px
+    font-size: 19px
 }
 
 .gallery-grid button span .fa-plus {
