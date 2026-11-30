@@ -193,8 +193,8 @@ function initLazySections() {
 }
 
 async function initSharedLayout() {
-  ensureStylesheet('components/header.css?v=9');
-  ensureStylesheet('components/footer.css?v=9');
+  ensureStylesheet('components/header.css?v=10');
+  ensureStylesheet('components/footer.css?v=10');
 
   let headerSlot = document.getElementById('site-header');
   if (!headerSlot && !document.querySelector('header.site-header')) {

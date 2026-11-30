@@ -67,10 +67,11 @@
     flex: 1;
     display: flex;
     align-items: center;
-    gap: 42px;
+    gap: 40px;
     color: #24483f;
+    font-family: 'Helvetica Now Display';
     font-weight: 500;
-    font-size: 17px
+    font-size: 19px
 }
 
 .main-nav>a:first-child {
