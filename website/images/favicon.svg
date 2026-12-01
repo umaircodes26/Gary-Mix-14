@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <polygon points="7,4 27,16 7,28" fill="#000000"/>
+  <rect width="32" height="32" rx="6" fill="#141414"/>
+  <path d="M5 23V9h3.4l3.6 7.8L15.6 9H19v14h-3V14.4L12.9 21h-1.8L8 14.4V23H5z" fill="#ffffff"/>
+  <path d="M21 12.2h1.9V9h2v10h-2v-4.9H21v-1.9z" fill="#f52245"/>
+  <path d="M26 19v-2.4h-3.1v-1.8L26.2 9h2v5.8H29v1.8h-.8V19H26zm0-4.2v-2.7l-1.5 2.7H26z" fill="#f52245"/>
 </svg>
