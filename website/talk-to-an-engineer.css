@@ -1,0 +1,242 @@
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+.topline,
+.site-header,
+.page-banner,
+.enquiry-intro,
+.footer {
+    --red: #ff2146;
+    --red-gradient: linear-gradient(110deg, #ff3154, #ed1738);
+    font-family: 'Mix14 Display', Helvetica, Arial, sans-serif;
+}
+
+.site-header .main-nav,
+.site-header .nav-cta {
+    font-family: inherit;
+}
+
+.site-header .nav-cta:not(:hover):not(:focus-visible) {
+    background: var(--red-gradient);
+}
+
+.page-banner-bg {
+    background-image: url('images/Rectangle 33761.png');
+}
+
+.breadcrumb {
+    font-weight: 400;
+}
+
+.enquiry-copy p:not(.eyebrow) {
+    color: #444;
+}
+
+body > .contact-band {
+    display: none;
+}
+
+.footer .brand-light img {
+    max-width: 100%;
+}
+
+.socials a:nth-child(2) {
+    background: var(--red-gradient);
+}
+
+.socials a:nth-child(2):hover,
+.socials a:nth-child(2):focus-visible {
+    background: #cd1736;
+}
+
+.footer-contact a,
+.footer-contact span {
+    align-self: center;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) {
+    .page-banner-content h1 {
+        font-size: clamp(48px, 3.34vw, 64px);
+        letter-spacing: -1.3px;
+    }
+
+    .enquiry-copy .eyebrow {
+        margin-bottom: 36px;
+    }
+
+    .enquiry-copy h2.has-divider {
+        margin-bottom: 43px;
+        padding-bottom: 44px;
+        border-color: #e3e3e3;
+        font-size: clamp(38px, 2.71vw, 52px);
+        line-height: 1.23;
+    }
+
+    .enquiry-copy p:not(.eyebrow) {
+        max-width: 560px;
+        line-height: 2;
+    }
+}
+
+@media (min-width: 961px) {
+    .enquiry-intro-grid {
+        grid-template-columns: minmax(0, 640fr) minmax(0, 685fr);
+    }
+
+    .enquiry-photo img {
+        height: auto;
+        aspect-ratio: 640 / 470;
+    }
+}
+
+@media (min-width: 981px) {
+    .topline {
+        height: 54px;
+        font-size: 16px;
+    }
+
+    .site-header {
+        height: 140px;
+    }
+
+    .nav-wrap .brand img {
+        width: clamp(185px, 14.75vw, 283px);
+    }
+
+    .main-nav {
+        flex: 0 1 1058px;
+        justify-content: space-between;
+        gap: clamp(14px, 2.2vw, 42px);
+        white-space: nowrap;
+    }
+
+    .main-nav > a:first-child,
+    .main-nav .nav-cta {
+        margin-left: 0;
+    }
+
+    .nav-cta {
+        height: 60px;
+        font-size: 17px;
+    }
+
+    .footer {
+        padding-top: 100px;
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 516fr) minmax(0, 188fr) minmax(0, 321fr) minmax(0, 330fr);
+        gap: 45px;
+        padding-bottom: 120px;
+    }
+
+    .footer-grid > div:not(:first-child) {
+        padding-top: 24px;
+    }
+
+    .footer .brand-light img {
+        width: 317px;
+    }
+
+    .footer-about > p {
+        max-width: 405px;
+        margin: 44px 0 48px;
+    }
+
+    .footer h3 {
+        font-size: 30px;
+        margin-bottom: 16px;
+    }
+
+    .socials {
+        gap: 14px;
+    }
+
+    .socials a {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .footer-contact p {
+        gap: 21px;
+        margin-bottom: 20px;
+    }
+
+    .footer-contact p > i {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .copyright {
+        padding-top: 25px;
+        font-size: 19px;
+    }
+}
+
+@media (min-width: 981px) and (max-width: 1200px) {
+    .nav-wrap {
+        gap: 24px;
+    }
+
+    .main-nav {
+        font-size: 17px;
+        gap: 14px;
+    }
+
+    .main-nav .nav-cta {
+        font-size: 15px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .nav-cta {
+        min-width: clamp(256px, 14.59vw, 280px);
+    }
+
+    .enquiry-intro {
+        padding: 120px 0;
+    }
+
+    .enquiry-intro-grid {
+        width: min(1400px, calc(100% - 88px));
+        gap: 75px;
+    }
+
+    .enquiry-copy {
+        max-width: 603px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+    }
+}
+
+@media (max-width: 760px) {
+    .page-banner-bg {
+        background-position: 72% center;
+    }
+}
