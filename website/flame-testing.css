@@ -1,0 +1,380 @@
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mix14 Display';
+    src: url('fonts/HelveticaNowDisplay-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+body {
+    --red: #ff2146;
+    --red-gradient: linear-gradient(110deg, #ff3154, #ed1738);
+    font-family: 'Mix14 Display', Helvetica, Arial, sans-serif;
+}
+
+.topline,
+.main-nav,
+.button,
+.footer {
+    font-family: inherit;
+}
+
+.button-red:not(:hover):not(:focus-visible),
+.flame-caption {
+    background: var(--red-gradient);
+}
+
+.testing-page .flame-banner {
+    background-image: url('images/Rectangle 33761.png');
+}
+
+.flame-intro-copy {
+    max-width: 603px;
+    padding-top: 0;
+}
+
+.flame-intro-copy > p:not(.eyebrow),
+.test-selector-heading > p,
+.flame-card-copy p {
+    color: #444;
+}
+
+.flame-intro-copy hr {
+    border-color: #e3e3e3;
+}
+
+.flame-intro-copy .button {
+    font-size: 17px;
+}
+
+.test-selector {
+    background: #f6f6f6;
+}
+
+.flame-card {
+    border-width: 1px;
+}
+
+.flame-card > a {
+    display: flex;
+    flex-direction: column;
+}
+
+.flame-card-image {
+    height: auto;
+    aspect-ratio: 454 / 300;
+    margin: -1px -1px 0;
+}
+
+.flame-card-image > span {
+    bottom: 24px;
+    color: rgb(255 255 255 / .33);
+    -webkit-text-stroke: 1px rgb(255 255 255 / .27);
+    font-size: clamp(56px, 4.3vw, 82px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.flame-card-copy {
+    flex: 1;
+}
+
+.flame-card-link {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.wide-card-break {
+    display: none;
+}
+
+.footer .brand-light img {
+    max-width: 100%;
+}
+
+.socials a:nth-child(2) {
+    background: var(--red-gradient);
+}
+
+.socials a:nth-child(2):hover,
+.socials a:nth-child(2):focus-visible {
+    background: #cd1736;
+}
+
+.footer-contact a,
+.footer-contact span {
+    align-self: center;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 761px) {
+    .flame-banner h1 {
+        font-size: clamp(50px, 3.34vw, 64px);
+        letter-spacing: -1.3px;
+    }
+
+    .testing-page main > section.flame-intro .wrap {
+        width: min(1360px, calc(100% - 88px));
+    }
+
+    .flame-caption strong {
+        font-size: 22px;
+    }
+
+    .flame-caption span {
+        font-size: 15px;
+        margin-top: 5px;
+    }
+
+    .flame-intro-copy > p:not(.eyebrow) {
+        max-width: 510px;
+        line-height: 2;
+    }
+
+    .flame-intro-copy .button {
+        min-width: 260px;
+    }
+
+    .test-selector-heading {
+        align-items: center;
+    }
+
+    .test-selector-heading h2 {
+        font-size: clamp(38px, 2.92vw, 56px);
+    }
+
+    .test-selector-heading > p {
+        max-width: min(40%, 507px);
+        line-height: 2;
+    }
+
+    .flame-test-grid {
+        margin-top: 55px;
+    }
+
+    .flame-card-copy {
+        min-height: 314px;
+        padding-bottom: 32px;
+    }
+
+    .flame-card-copy h3 {
+        font-size: 24px;
+        line-height: 1.42;
+        margin-bottom: 24px;
+    }
+
+    .flame-card-copy p {
+        font-size: 18px;
+        line-height: 1.89;
+        margin-bottom: 28px;
+    }
+}
+
+@media (min-width: 981px) {
+    .topline {
+        height: 54px;
+        font-size: 16px;
+    }
+
+    .site-header {
+        height: 140px;
+    }
+
+    .nav-wrap .brand img {
+        width: clamp(185px, 14.75vw, 283px);
+    }
+
+    .main-nav {
+        flex: 0 1 1058px;
+        justify-content: space-between;
+        gap: clamp(14px, 2.2vw, 42px);
+        white-space: nowrap;
+    }
+
+    .main-nav > a:first-child,
+    .main-nav .nav-cta {
+        margin-left: 0;
+    }
+
+    .nav-cta {
+        height: 60px;
+        font-size: 17px;
+    }
+
+    .contact-band {
+        padding: 68px 0 72px;
+    }
+
+    .contact-band h2 {
+        font-size: clamp(40px, 2.81vw, 54px);
+        line-height: 1.18;
+        margin-bottom: 39px;
+    }
+
+    .contact-actions {
+        gap: 14px;
+    }
+
+    .contact-actions .button {
+        min-height: 60px;
+        min-width: 215px;
+        font-size: 17px;
+    }
+
+    .footer {
+        padding-top: 100px;
+    }
+
+    .footer-grid {
+        grid-template-columns: minmax(0, 516fr) minmax(0, 188fr) minmax(0, 321fr) minmax(0, 330fr);
+        gap: 45px;
+        padding-bottom: 120px;
+    }
+
+    .footer-grid > div:not(:first-child) {
+        padding-top: 24px;
+    }
+
+    .footer .brand-light img {
+        width: 317px;
+    }
+
+    .footer-about > p {
+        max-width: 405px;
+        margin: 44px 0 48px;
+    }
+
+    .footer h3 {
+        font-size: 30px;
+        margin-bottom: 16px;
+    }
+
+    .socials {
+        gap: 14px;
+    }
+
+    .socials a {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .footer-contact p {
+        gap: 21px;
+        margin-bottom: 20px;
+    }
+
+    .footer-contact p > i {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+
+    .copyright {
+        padding-top: 25px;
+        font-size: 19px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .nav-cta {
+        min-width: 280px;
+    }
+
+    .flame-intro-grid {
+        grid-template-columns: minmax(0, 640fr) minmax(0, 665fr);
+    }
+
+    .flame-feature-image {
+        height: auto;
+        aspect-ratio: 640 / 470;
+    }
+
+    .flame-intro-copy h2 {
+        font-size: clamp(40px, 2.71vw, 52px);
+        letter-spacing: -1.7px;
+    }
+
+    .test-selector {
+        padding-top: 114px;
+    }
+
+    .flame-test-grid {
+        gap: clamp(36px, 3.333vw, 64px);
+    }
+
+    .flame-card-copy {
+        padding-inline: clamp(25px, 2.03vw, 39px) 24px;
+    }
+
+    .contact-actions .button {
+        min-width: 250px;
+    }
+}
+
+@media (min-width: 1554px) {
+    .wide-card-break {
+        display: inline;
+    }
+
+    .flame-card a[href="heat-release.html"] p {
+        max-width: 374px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .nav-wrap {
+        gap: 24px;
+    }
+
+    .main-nav {
+        font-size: 17px;
+    }
+
+    .main-nav .nav-cta {
+        font-size: 15px;
+    }
+
+    .contact-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1200px) {
+    .flame-intro-copy h2 {
+        font-size: 38px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+    }
+}
+
+@media (max-width: 760px) {
+    .testing-page .flame-banner {
+        background-position: 72% center;
+    }
+}
+
+@media (max-width: 480px) {
+    .flame-card-image > span {
+        left: 22px;
+        bottom: 16px;
+    }
+}
