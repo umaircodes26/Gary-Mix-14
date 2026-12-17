@@ -1,0 +1,25 @@
+@media (min-width: 761px) {
+    .flame-intro-copy .standard-name + p {
+        max-width: 490px;
+    }
+
+    .sample-card > p {
+        max-width: 500px;
+    }
+
+    .criteria-card li > span {
+        max-width: 480px;
+    }
+
+    .criteria-card li + li {
+        line-height: 2;
+    }
+
+    .criteria-card:not(.sample-card) small {
+        max-width: 510px;
+    }
+
+    .criteria-card:not(.sample-card) hr {
+        margin-bottom: 27px;
+    }
+}
