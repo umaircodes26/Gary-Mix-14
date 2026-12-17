@@ -1,0 +1,17 @@
+@media (min-width: 761px) {
+    .flame-intro-copy .standard-name + p {
+        max-width: 475px;
+    }
+
+    .sample-card > p {
+        max-width: 560px;
+    }
+
+    .criteria-card li > span {
+        max-width: 425px;
+    }
+
+    .criteria-card li:first-child {
+        line-height: 34px;
+    }
+}
