@@ -1,0 +1,168 @@
+.flame-banner > div {
+    padding-inline: 18px;
+}
+
+.breadcrumbs {
+    flex-wrap: wrap;
+    column-gap: 14px;
+    row-gap: 4px;
+}
+
+.vertical-detail .flame-intro-copy > .standard-name {
+    font-weight: 700;
+    line-height: 1.42;
+}
+
+.detail-actions .button {
+    min-width: 0;
+}
+
+.burn-criteria {
+    background: #f6f6f6;
+}
+
+.criteria-card {
+    border-top-width: 1px;
+}
+
+.criteria-card .criteria-heading > .criteria-icon {
+    position: absolute;
+    top: 7px;
+    right: 0;
+    opacity: 1;
+    margin: 0;
+}
+
+.criteria-card:not(.sample-card) .criteria-heading h2 {
+    padding-right: 86px;
+}
+
+.criteria-card > p {
+    max-width: 530px;
+    color: #444;
+}
+
+.criteria-card ul {
+    margin-top: 0;
+}
+
+.criteria-card li i {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background: url('images/✓.svg') center / contain no-repeat;
+    opacity: .82;
+    font-size: 0;
+}
+
+.criteria-card hr {
+    max-width: 603px;
+    border-color: #e3e3e3;
+}
+
+.criteria-card small {
+    font-size: 16px;
+    color: #444;
+}
+
+.sample-card .criteria-watermark {
+    opacity: .25;
+}
+
+.burn-criteria .button {
+    font-size: 17px;
+}
+
+@media (min-width: 761px) {
+    .vertical-detail .flame-banner h1 {
+        font-size: clamp(50px, 3.34vw, 64px);
+    }
+
+    .vertical-detail .flame-intro-copy > .standard-name {
+        font-size: 19px;
+        line-height: 1.47;
+        margin-bottom: 34px;
+    }
+
+    .flame-intro-copy .standard-name + p {
+        max-width: 440px;
+    }
+
+    .burn-criteria {
+        padding-bottom: 120px;
+    }
+
+    .criteria-card:not(.sample-card) .criteria-heading h2 {
+        margin-bottom: 24px;
+    }
+
+    .criteria-card ul {
+        gap: 10px;
+    }
+
+    .criteria-card li {
+        line-height: 32px;
+    }
+
+    .criteria-card li i {
+        margin-top: 7px;
+    }
+
+    .criteria-card > p {
+        line-height: 2;
+    }
+}
+
+@media (min-width: 1051px) {
+    .criteria-card {
+        padding-top: 38px;
+        padding-bottom: 39px;
+    }
+
+    .criteria-card .criteria-heading > .criteria-icon {
+        top: 11px;
+    }
+
+    .sample-card .criteria-watermark {
+        top: 49px;
+        right: 49px;
+    }
+
+    .sample-card .criteria-heading h2 {
+        margin-bottom: 38px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .flame-intro-grid {
+        align-items: start;
+    }
+
+    .detail-actions .button-red {
+        min-width: 210px;
+    }
+
+    .detail-actions .button-outline {
+        min-width: 250px;
+    }
+}
+
+@media (max-width: 760px) {
+    .vertical-detail .flame-banner h1 {
+        font-size: clamp(32px, 7vw, 42px);
+    }
+
+    .vertical-detail .flame-intro-copy > .standard-name {
+        margin-bottom: 22px;
+    }
+
+    .criteria-card:not(.sample-card) .criteria-heading h2 {
+        padding-right: 66px;
+    }
+
+    .criteria-card li i {
+        width: 15px;
+        height: 15px;
+        margin-top: 4px;
+    }
+}
