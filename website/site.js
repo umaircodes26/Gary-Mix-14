@@ -219,7 +219,7 @@ function initLazySections() {
 }
 
 async function initSharedLayout() {
-  ensureStylesheet('components/header.css?v=12');
+  ensureStylesheet('components/header.css?v=13');
   ensureStylesheet('components/footer.css?v=11');
 
   let headerSlot = document.getElementById('site-header');
