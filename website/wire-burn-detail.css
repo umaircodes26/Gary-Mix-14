@@ -1,0 +1,16 @@
+@media (min-width: 1201px) {
+    .vertical-detail .flame-intro {
+        padding-bottom: 128px;
+    }
+
+    .flame-intro-grid {
+        align-items: center;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+    .flame-intro-grid,
+    .burn-criteria-grid {
+        grid-template-columns: 1fr;
+    }
+}
