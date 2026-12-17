@@ -68,12 +68,20 @@
     border: 1px solid #d8d8d8;
 }
 
-.std-card-accent::before {
-    content: '';
-    position: absolute;
-    inset: -1px -1px auto;
-    height: 4px;
-    background: var(--red);
+.std-card:hover,
+.std-card:focus-within {
+    border-top-color: #d8d8d8;
+}
+
+@media (any-hover: hover) {
+    .std-card:hover::before {
+        content: '';
+        position: absolute;
+        inset: -1px -1px auto;
+        height: 4px;
+        background: var(--red);
+        pointer-events: none;
+    }
 }
 
 .std-badge {
