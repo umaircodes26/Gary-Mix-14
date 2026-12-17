@@ -1,0 +1,17 @@
+@media (min-width: 761px) {
+    .sample-card > p {
+        margin-top: auto;
+    }
+
+    .sample-card hr {
+        margin-top: 0;
+    }
+
+    .criteria-card:not(.sample-card) small {
+        max-width: 510px;
+    }
+
+    .criteria-card:not(.sample-card) hr {
+        margin-bottom: 27px;
+    }
+}
