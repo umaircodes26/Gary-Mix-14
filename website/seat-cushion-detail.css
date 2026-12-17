@@ -1,0 +1,27 @@
+.sample-card > p {
+    margin-bottom: 0;
+}
+
+@media (min-width: 761px) {
+    .flame-intro-copy .standard-name + p {
+        max-width: 560px;
+    }
+
+    .sample-card > p {
+        max-width: 603px;
+    }
+
+    .criteria-card li > span {
+        max-width: 475px;
+    }
+
+    .criteria-card li {
+        line-height: 34px;
+    }
+}
+
+@media (min-width: 1201px) {
+    .vertical-detail .flame-intro {
+        padding-bottom: 120px;
+    }
+}
