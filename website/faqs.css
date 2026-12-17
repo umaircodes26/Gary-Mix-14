@@ -1,0 +1,115 @@
+.faq-page-section {
+    background: #f6f6f6;
+}
+
+.faq-page-header .eyebrow {
+    margin-bottom: 26px;
+}
+
+.faq-page-header h2 {
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+}
+
+.faq-cards {
+    max-width: 1044px;
+    gap: 20px;
+}
+
+.faq-cards article {
+    border-color: #d8d8d8;
+}
+
+.faq-cards button,
+.faq-cards article.open button {
+    gap: 16px;
+    padding-block: 18px;
+    min-height: 72px;
+}
+
+.faq-cards button {
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -.025em;
+    color: var(--ink);
+}
+
+.faq-cards button span {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.faq-cards button span i {
+    display: none;
+}
+
+.faq-cards button span::before,
+.faq-cards button span::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+}
+
+.faq-cards button span::before {
+    inset: 7.5px 0 auto;
+    height: 1px;
+}
+
+.faq-cards button span::after {
+    inset: 0 auto 0 7.5px;
+    width: 1px;
+}
+
+.faq-cards .open button span::after {
+    display: none;
+}
+
+.faq-cards article.open button {
+    min-height: 77px;
+}
+
+.faq-cards article > p {
+    border-top-color: #e3e3e3;
+    padding: 22px 0 26px;
+    color: #444;
+    line-height: 2;
+}
+
+@media (min-width: 761px) {
+    .faq-page-section {
+        padding: 114px 0 119px;
+    }
+
+    .faq-page-header {
+        margin-bottom: 50px;
+    }
+
+    .faq-cards article {
+        padding-inline: 29px;
+    }
+
+    .faq-cards article > p {
+        padding-right: max(0px, calc(100% - 840px));
+    }
+}
+
+@media (min-width: 961px) {
+    .contact-band {
+        padding: 62px 0;
+    }
+
+    .contact-band h2 {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 760px) {
+    .faq-page-header h2 {
+        font-size: 34px;
+    }
+}
