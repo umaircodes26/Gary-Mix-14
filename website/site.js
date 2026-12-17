@@ -15,7 +15,15 @@ const HEADER_FALLBACK = `
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     <nav class="main-nav">
       <a href="index.html#home" data-nav="home">Home</a>
-      <a href="testing.html" data-nav="testing">Testing</a>
+      <div class="testing-nav">
+        <a href="testing.html" data-nav="testing">Testing</a>
+        <button class="testing-nav-toggle" type="button" aria-label="Testing submenu" aria-controls="testing-submenu" aria-expanded="false">
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="testing-submenu" id="testing-submenu">
+          <a href="quality-accreditation.html">Quality &amp; Accreditation</a>
+        </div>
+      </div>
       <a href="research-and-development.html">R&amp;D</a>
       <a href="our-approach.html">Our Approach</a>
       <a href="faqs.html">FAQ’s</a>
@@ -118,6 +126,7 @@ function configureHeaderLinks(container) {
     'seat-cushion-oil-burner.html',
     'smoke-emissions.html',
     'material-testing.html',
+    'quality-accreditation.html',
   ]);
   const navLinks = [...container.querySelectorAll('.main-nav a:not(.button)')];
 
@@ -133,6 +142,9 @@ function configureHeaderLinks(container) {
     targetNav = navLinks.find((link) => (link.getAttribute('href') || '').toLowerCase() === page);
   }
   if (targetNav) targetNav.classList.add('active');
+  if (page === 'quality-accreditation.html') {
+    container.querySelector('.testing-submenu a')?.setAttribute('aria-current', 'page');
+  }
 
   if (isHome) {
     container.querySelectorAll('a[href^="index.html#"]').forEach((link) => {
@@ -153,15 +165,29 @@ function bindNavigation() {
   const navigation = document.querySelector('.main-nav');
   if (!menuButton || !navigation) return;
 
+  const submenuToggle = navigation.querySelector('.testing-nav-toggle');
+  const closeSubmenu = () => submenuToggle?.setAttribute('aria-expanded', 'false');
+  submenuToggle?.addEventListener('click', () => {
+    const isOpen = submenuToggle.getAttribute('aria-expanded') === 'true';
+    submenuToggle.setAttribute('aria-expanded', String(!isOpen));
+  });
+  navigation.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || submenuToggle?.getAttribute('aria-expanded') !== 'true') return;
+    closeSubmenu();
+    submenuToggle.focus();
+  });
+
   menuButton.addEventListener('click', () => {
     const isOpen = navigation.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) closeSubmenu();
   });
 
   navigation.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navigation.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
+      closeSubmenu();
     });
   });
 }
@@ -193,7 +219,7 @@ function initLazySections() {
 }
 
 async function initSharedLayout() {
-  ensureStylesheet('components/header.css?v=11');
+  ensureStylesheet('components/header.css?v=12');
   ensureStylesheet('components/footer.css?v=11');
 
   let headerSlot = document.getElementById('site-header');

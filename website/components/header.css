@@ -81,6 +81,7 @@
 }
 
 .main-nav>a:not(.button):hover,
+.testing-nav a:hover,
 .main-nav .active {
     color: var(--red)
 }
@@ -111,6 +112,61 @@
 .menu-toggle .fa-bars {
     font-size: 26px;
     color: #141414
+}
+
+.testing-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.testing-nav-toggle {
+    display: none;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.testing-nav-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.testing-submenu {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset: 100% auto auto 0;
+    min-width: max-content;
+    border-top: 2px solid var(--red);
+    background: #fff;
+    box-shadow: 0 10px 24px #0002;
+}
+
+.testing-submenu a {
+    display: block;
+    padding: 12px 18px;
+}
+
+.testing-submenu a[aria-current="page"] {
+    color: var(--red);
+}
+
+@media (min-width: 981px) and (hover: hover) {
+    .testing-nav:hover .testing-submenu,
+    .testing-nav:has(a:focus-visible) .testing-submenu {
+        display: block;
+    }
+}
+
+@media (hover: none), (max-width: 980px) {
+    .testing-nav-toggle,
+    .testing-nav-toggle[aria-expanded="true"] + .testing-submenu {
+        display: block;
+    }
 }
 
 @media(max-width:1200px) {
@@ -165,9 +221,29 @@
     .main-nav.open {
         display: flex
     }
-    .main-nav>a:not(.button) {
+    .main-nav>a:not(.button),
+    .testing-nav > a {
         padding: 11px 5px;
         border-bottom: 1px solid #eee
+    }
+    .main-nav:has(.testing-nav-toggle[aria-expanded="true"]) {
+        max-height: calc(100dvh - 116px);
+        overflow-y: auto;
+    }
+    .testing-nav {
+        flex-wrap: wrap;
+        border-bottom: 1px solid #eee;
+    }
+    .testing-nav > a {
+        flex: 1;
+        border-bottom: 0;
+    }
+    .testing-submenu {
+        position: static;
+        flex-basis: 100%;
+        min-width: 0;
+        border-top: 0;
+        box-shadow: none;
     }
     .main-nav .active:before {
         content: none
