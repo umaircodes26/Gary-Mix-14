@@ -11,10 +11,10 @@ const HEADER_FALLBACK = `
 </div>
 <header class="site-header shared-header">
   <div class="wrap nav-wrap">
-    <a class="brand" href="index.html#home" aria-label="Mix14 home"><img src="images/bkpam2302204_logo_2 1.svg" alt="Mix14"></a>
+    <a class="brand" href="./" aria-label="Mix14 home"><img src="images/bkpam2302204_logo_2 1.svg" alt="Mix14"></a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     <nav class="main-nav">
-      <a href="index.html#home" data-nav="home">Home</a>
+      <a href="./" data-nav="home">Home</a>
       <div class="testing-nav">
         <a href="testing.html" data-nav="testing">Testing</a>
         <button class="testing-nav-toggle" type="button" aria-label="Testing submenu" aria-controls="testing-submenu" aria-expanded="false">
@@ -50,7 +50,7 @@ const FOOTER_FALLBACK = `
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-about">
-        <a href="index.html#home" class="brand brand-light"><img loading="lazy" decoding="async" src="images/bkpam2302204_logo_2 2.svg" alt="Mix14"></a>
+        <a href="./" class="brand brand-light"><img loading="lazy" decoding="async" src="images/bkpam2302204_logo_2 2.svg" alt="Mix14"></a>
         <p>Independent aerospace flammability and materials testing, supported by practical research and development.</p>
         <div class="socials">
           <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
@@ -60,7 +60,7 @@ const FOOTER_FALLBACK = `
       </div>
       <div>
         <h3>Links</h3>
-        <a href="index.html#home">Home</a>
+        <a href="./">Home</a>
         <a href="testing.html">Testing</a>
         <a href="faqs.html">FAQ’s</a>
         <a href="contact.html">Contact</a>
@@ -145,18 +145,23 @@ function configureHeaderLinks(container) {
   if (page === 'quality-accreditation.html') {
     container.querySelector('.testing-submenu a')?.setAttribute('aria-current', 'page');
   }
-
-  if (isHome) {
-    container.querySelectorAll('a[href^="index.html#"]').forEach((link) => {
-      link.setAttribute('href', link.getAttribute('href').replace(/^index\.html/, ''));
-    });
-  }
 }
 
-function configureFooterLinks(container) {
-  if (getPageName() !== 'index.html') return;
-  container.querySelectorAll('a[href^="index.html#"]').forEach((link) => {
-    link.setAttribute('href', link.getAttribute('href').replace(/^index\.html/, ''));
+function bindHomeLinks() {
+  const isHome = getPageName() === 'index.html';
+  const isLocalFile = window.location.protocol === 'file:';
+
+  document.querySelectorAll('a[href="./"]').forEach((link) => {
+    if (isLocalFile) link.setAttribute('href', 'index.html');
+    if (!isHome) return;
+
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      if (window.location.href !== link.href) history.pushState(null, '', link.href);
+      window.scrollTo({ top: 0 });
+    });
   });
 }
 
@@ -257,11 +262,11 @@ async function initSharedLayout() {
     if (document.querySelector('main .contact-band')) {
       temp.querySelector('.contact-band')?.remove();
     }
-    configureFooterLinks(temp);
     footerSlot.replaceWith(...temp.childNodes);
   }
 
   bindNavigation();
+  bindHomeLinks();
   initLazySections();
 }
 
