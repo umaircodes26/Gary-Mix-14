@@ -1,4 +1,6 @@
 // Detail pages reuse the exact header and footer already used on the home page.
+const chromeSiteRoot = new URL('./', document.currentScript.src);
+
 document.addEventListener("DOMContentLoaded", async () => {
   const headerSlot = document.getElementById("site-header");
   const footerSlot = document.getElementById("site-footer");
@@ -6,8 +8,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     let page;
-    for (const source of ["index.html", "testing.html"]) {
-      const response = await fetch(source);
+    for (const source of ["./", "testing/"]) {
+      const response = await fetch(new URL(source, chromeSiteRoot));
       if (!response.ok) continue;
       const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
       if (parsed.body.children.length) { page = parsed; break; }

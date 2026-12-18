@@ -3,7 +3,9 @@
   const footer = document.getElementById("site-footer") || document.querySelector("footer");
   if (!header || !footer) return;
 
-  const homeUrl = window.location.protocol === "file:" ? "index.html" : "./";
+  const siteRoot = new URL("./", document.currentScript.src);
+  const pageUrl = (slug = "", fragment = "") => new URL((slug ? slug + "/" : "") +
+    (siteRoot.protocol === "file:" ? "index.html" : "") + fragment, siteRoot).href;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -31,10 +33,10 @@
   header.classList.add("shared-header");
   header.innerHTML = `
     <div class="shared-topbar"><div class="shared-wrap"><div><b>INDEPENDENT</b> AEROSPACE TESTING &amp; DEVELOPMENT</div><div class="shared-top-contact"><span>+44 (0)1865 407587</span><span>Abingdon, Oxfordshire</span></div></div></div>
-    <div class="shared-nav"><div class="shared-wrap"><a class="shared-brand" href="${homeUrl}"><span class="shared-brand-mark">MIX</span><sup>14</sup></a><nav class="shared-navlinks"><a href="${homeUrl}">Home</a><a class="active" href="testing.html">Testing</a><a href="index.html#research">R&amp;D</a><a href="index.html#approach">Our Approach</a><a href="index.html#faqs">FAQ’s</a><a href="index.html#contact">Contact</a><a class="shared-talk" href="index.html#contact">Talk to an engineer ↗</a></nav></div></div>`;
+    <div class="shared-nav"><div class="shared-wrap"><a class="shared-brand" href="${pageUrl()}"><span class="shared-brand-mark">MIX</span><sup>14</sup></a><nav class="shared-navlinks"><a href="${pageUrl()}">Home</a><a class="active" href="${pageUrl("testing")}">Testing</a><a href="${pageUrl("", "#research")}">R&amp;D</a><a href="${pageUrl("", "#approach")}">Our Approach</a><a href="${pageUrl("", "#faqs")}">FAQ’s</a><a href="${pageUrl("", "#contact")}">Contact</a><a class="shared-talk" href="${pageUrl("", "#contact")}">Talk to an engineer ↗</a></nav></div></div>`;
 
   footer.classList.add("shared-footer-shell");
   footer.innerHTML = `
     <section class="shared-cta" id="contact"><div><h2>Have a test or<br>materials question?</h2><p>Talk directly with Mix14 about your requirement and the next best step.</p></div><div class="shared-cta-actions"><a href="mailto:gary@mix14.co.uk">Email the team ↗</a><a href="tel:+441865407587">☎ &nbsp;+44 (0)1865 407587</a></div></section>
-    <footer class="shared-footer"><div class="shared-wrap"><div class="shared-footer-grid"><div><a class="shared-footer-logo" href="${homeUrl}"><span class="shared-brand-mark">MIX</span><sup>14</sup></a><p>Independent aerospace flammability and materials testing, supported by practical research and development.</p></div><div><h3>Links</h3><div class="shared-footer-links"><a href="${homeUrl}">Home</a><a href="testing.html">Testing</a><a href="index.html#faqs">FAQ’s</a><a href="index.html#contact">Contact</a><a href="index.html#policies">Policies</a></div></div><div><h3>Explore</h3><div class="shared-footer-links"><a href="testing.html">Flammability testing</a><a href="testing.html">Materials testing</a><a href="index.html#research">Research &amp; development</a><a href="index.html#approach">Our approach</a></div></div><div><h3>Contact</h3><p>☎ &nbsp; +44 (0)1865 407587</p><p>✉ &nbsp; gary@mix14.co.uk</p><p>⌖ &nbsp; Unit 112, Culham No1 Site Station Road, Abingdon Oxfordshire OX14 3DA</p></div></div><div class="shared-copy">Copyright © 2026. <b>Mix 14.</b> All Rights Reserved.</div></div></footer>`;
+    <footer class="shared-footer"><div class="shared-wrap"><div class="shared-footer-grid"><div><a class="shared-footer-logo" href="${pageUrl()}"><span class="shared-brand-mark">MIX</span><sup>14</sup></a><p>Independent aerospace flammability and materials testing, supported by practical research and development.</p></div><div><h3>Links</h3><div class="shared-footer-links"><a href="${pageUrl()}">Home</a><a href="${pageUrl("testing")}">Testing</a><a href="${pageUrl("", "#faqs")}">FAQ’s</a><a href="${pageUrl("", "#contact")}">Contact</a><a href="${pageUrl("", "#policies")}">Policies</a></div></div><div><h3>Explore</h3><div class="shared-footer-links"><a href="${pageUrl("testing")}">Flammability testing</a><a href="${pageUrl("testing")}">Materials testing</a><a href="${pageUrl("", "#research")}">Research &amp; development</a><a href="${pageUrl("", "#approach")}">Our approach</a></div></div><div><h3>Contact</h3><p>☎ &nbsp; +44 (0)1865 407587</p><p>✉ &nbsp; gary@mix14.co.uk</p><p>⌖ &nbsp; Unit 112, Culham No1 Site Station Road, Abingdon Oxfordshire OX14 3DA</p></div></div><div class="shared-copy">Copyright © 2026. <b>Mix 14.</b> All Rights Reserved.</div></div></footer>`;
 })();

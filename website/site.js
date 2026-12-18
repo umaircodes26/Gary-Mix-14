@@ -1,3 +1,5 @@
+const SITE_ROOT = new URL('./', document.currentScript.src);
+
 const HEADER_FALLBACK = `
 <div class="topline">
   <div class="wrap top-inner">
@@ -16,19 +18,19 @@ const HEADER_FALLBACK = `
     <nav class="main-nav">
       <a href="./" data-nav="home">Home</a>
       <div class="testing-nav">
-        <a href="testing.html" data-nav="testing">Testing</a>
+        <a href="testing/" data-nav="testing">Testing</a>
         <button class="testing-nav-toggle" type="button" aria-label="Testing submenu" aria-controls="testing-submenu" aria-expanded="false">
           <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
         </button>
         <div class="testing-submenu" id="testing-submenu">
-          <a href="quality-accreditation.html">Quality &amp; Accreditation</a>
+          <a href="quality-accreditation/">Quality &amp; Accreditation</a>
         </div>
       </div>
-      <a href="research-and-development.html">R&amp;D</a>
-      <a href="our-approach.html">Our Approach</a>
-      <a href="faqs.html">FAQ’s</a>
-      <a href="contact.html">Contact</a>
-      <a class="button button-red nav-cta" href="talk-to-an-engineer.html">TALK TO AN ENGINEER <span><i class="fa-solid fa-arrow-right arrow-diag" aria-hidden="true"></i></span></a>
+      <a href="research-and-development/">R&amp;D</a>
+      <a href="our-approach/">Our Approach</a>
+      <a href="faqs/">FAQ’s</a>
+      <a href="contact/">Contact</a>
+      <a class="button button-red nav-cta" href="talk-to-an-engineer/">TALK TO AN ENGINEER <span><i class="fa-solid fa-arrow-right arrow-diag" aria-hidden="true"></i></span></a>
     </nav>
   </div>
 </header>`;
@@ -61,17 +63,17 @@ const FOOTER_FALLBACK = `
       <div>
         <h3>Links</h3>
         <a href="./">Home</a>
-        <a href="testing.html">Testing</a>
-        <a href="faqs.html">FAQ’s</a>
-        <a href="contact.html">Contact</a>
+        <a href="testing/">Testing</a>
+        <a href="faqs/">FAQ’s</a>
+        <a href="contact/">Contact</a>
         <a href="#">Policies</a>
       </div>
       <div>
         <h3>Explore</h3>
-        <a href="testing.html">Flammability testing</a>
-        <a href="material-testing.html">Materials testing</a>
-        <a href="research-and-development.html">Research &amp; development</a>
-        <a href="our-approach.html">Our approach</a>
+        <a href="testing/">Flammability testing</a>
+        <a href="material-testing/">Materials testing</a>
+        <a href="research-and-development/">Research &amp; development</a>
+        <a href="our-approach/">Our approach</a>
       </div>
       <div class="footer-contact">
         <h3>Contact</h3>
@@ -91,14 +93,14 @@ function ensureStylesheet(href) {
   if (exists) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = href;
+  link.href = new URL(href, SITE_ROOT).href;
   document.head.appendChild(link);
 }
 
 async function loadComponent(url, fallbackHtml) {
   if (window.location.protocol !== 'file:') {
     try {
-      const response = await fetch(url, { cache: 'no-cache' });
+      const response = await fetch(new URL(url, SITE_ROOT), { cache: 'no-cache' });
       if (response.ok) return await response.text();
     } catch (_) {
       // Fall back to embedded markup if fetch is unavailable.
@@ -107,53 +109,66 @@ async function loadComponent(url, fallbackHtml) {
   return fallbackHtml;
 }
 
+function parseComponent(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html.trim();
+  template.content.querySelectorAll('[href], [src]').forEach((element) => {
+    for (const attribute of ['href', 'src']) {
+      const value = element.getAttribute(attribute);
+      if (value && !value.startsWith('#')) element.setAttribute(attribute, new URL(value, SITE_ROOT).href);
+    }
+  });
+  return template.content;
+}
+
 function getPageName() {
-  const file = window.location.pathname.split('/').pop().toLowerCase();
-  return file || 'index.html';
+  return new URL('./', window.location.href).pathname.slice(SITE_ROOT.pathname.length).replace(/\/$/, '');
 }
 
 function configureHeaderLinks(container) {
   const page = getPageName();
-  const isHome = page === 'index.html';
   const testingPages = new Set([
-    'testing.html',
-    'vertical-burn.html',
-    'horizontal-burn.html',
-    'burn-45-degree.html',
-    'wire-burn.html',
-    'heat-release.html',
-    'repaired-cargo-liners.html',
-    'seat-cushion-oil-burner.html',
-    'smoke-emissions.html',
-    'material-testing.html',
-    'quality-accreditation.html',
+    'testing',
+    'vertical-burn',
+    'horizontal-burn',
+    'burn-45-degree',
+    'wire-burn',
+    'heat-release',
+    'repaired-cargo-liners',
+    'seat-cushion-oil-burner',
+    'smoke-emissions',
+    'material-testing',
+    'quality-accreditation',
   ]);
   const navLinks = [...container.querySelectorAll('.main-nav a:not(.button)')];
 
   navLinks.forEach((link) => link.classList.remove('active'));
   let targetNav = null;
-  if (isHome) {
+  if (!page) {
     targetNav = container.querySelector('[data-nav="home"]');
   } else if (testingPages.has(page)) {
     targetNav = container.querySelector('[data-nav="testing"]');
-  } else if (page === 'talk-to-an-engineer.html') {
-    targetNav = container.querySelector('.main-nav a[href="contact.html"]');
   } else {
-    targetNav = navLinks.find((link) => (link.getAttribute('href') || '').toLowerCase() === page);
+    const activePage = page === 'talk-to-an-engineer' ? 'contact' : page;
+    const activePath = new URL(`${activePage}/`, SITE_ROOT).pathname;
+    targetNav = navLinks.find((link) => link.pathname === activePath);
   }
   if (targetNav) targetNav.classList.add('active');
-  if (page === 'quality-accreditation.html') {
+  if (page === 'quality-accreditation') {
     container.querySelector('.testing-submenu a')?.setAttribute('aria-current', 'page');
   }
 }
 
-function bindHomeLinks() {
-  const isHome = getPageName() === 'index.html';
+function bindSiteLinks() {
+  const isHome = !getPageName();
   const isLocalFile = window.location.protocol === 'file:';
+  const homeUrl = new URL(isLocalFile ? 'index.html' : './', SITE_ROOT).href;
 
-  document.querySelectorAll('a[href="./"]').forEach((link) => {
-    if (isLocalFile) link.setAttribute('href', 'index.html');
-    if (!isHome) return;
+  document.querySelectorAll('a[href]').forEach((link) => {
+    if (isLocalFile && link.protocol === 'file:' && link.pathname.startsWith(SITE_ROOT.pathname) && link.pathname.endsWith('/')) {
+      link.pathname += 'index.html';
+    }
+    if (!isHome || link.href !== homeUrl) return;
 
     link.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -224,6 +239,10 @@ function initLazySections() {
 }
 
 async function initSharedLayout() {
+  if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/index.html')) {
+    history.replaceState(history.state, '', './' + window.location.search + window.location.hash);
+  }
+
   ensureStylesheet('components/header.css?v=13');
   ensureStylesheet('components/footer.css?v=11');
 
@@ -249,15 +268,13 @@ async function initSharedLayout() {
   ]);
 
   if (headerSlot && headerHtml) {
-    const temp = document.createElement('div');
-    temp.innerHTML = headerHtml.trim();
+    const temp = parseComponent(headerHtml);
     configureHeaderLinks(temp);
     headerSlot.replaceWith(...temp.childNodes);
   }
 
   if (footerSlot && footerHtml) {
-    const temp = document.createElement('div');
-    temp.innerHTML = footerHtml.trim();
+    const temp = parseComponent(footerHtml);
     // Pages with their own call-to-action band skip the shared one.
     if (document.querySelector('main .contact-band')) {
       temp.querySelector('.contact-band')?.remove();
@@ -266,7 +283,7 @@ async function initSharedLayout() {
   }
 
   bindNavigation();
-  bindHomeLinks();
+  bindSiteLinks();
   initLazySections();
 }
 
