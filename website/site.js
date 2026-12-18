@@ -1,4 +1,5 @@
-const SITE_ROOT = new URL('./', document.currentScript.src);
+const ASSET_ROOT = new URL('./', document.currentScript.src);
+const SITE_ROOT = document.currentScript.hasAttribute('data-root-routes') ? new URL('../', ASSET_ROOT) : ASSET_ROOT;
 
 const HEADER_FALLBACK = `
 <div class="topline">
@@ -93,14 +94,14 @@ function ensureStylesheet(href) {
   if (exists) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL(href, SITE_ROOT).href;
+  link.href = new URL(href, ASSET_ROOT).href;
   document.head.appendChild(link);
 }
 
 async function loadComponent(url, fallbackHtml) {
   if (window.location.protocol !== 'file:') {
     try {
-      const response = await fetch(new URL(url, SITE_ROOT), { cache: 'no-cache' });
+      const response = await fetch(new URL(url, ASSET_ROOT), { cache: 'no-cache' });
       if (response.ok) return await response.text();
     } catch (_) {
       // Fall back to embedded markup if fetch is unavailable.
@@ -115,7 +116,9 @@ function parseComponent(html) {
   template.content.querySelectorAll('[href], [src]').forEach((element) => {
     for (const attribute of ['href', 'src']) {
       const value = element.getAttribute(attribute);
-      if (value && !value.startsWith('#')) element.setAttribute(attribute, new URL(value, SITE_ROOT).href);
+      if (value && !value.startsWith('#')) {
+        element.setAttribute(attribute, new URL(value, attribute === 'src' ? ASSET_ROOT : SITE_ROOT).href);
+      }
     }
   });
   return template.content;
@@ -239,8 +242,18 @@ function initLazySections() {
 }
 
 async function initSharedLayout() {
-  if (window.location.protocol !== 'file:' && window.location.pathname.endsWith('/index.html')) {
-    history.replaceState(history.state, '', './' + window.location.search + window.location.hash);
+  const { hostname, href, pathname, search, hash, protocol } = window.location;
+  const preferredRoot = hostname === 'mix14.web-testlink.com' ? new URL('../', ASSET_ROOT)
+    : hostname === 'umaircodes26.github.io' ? ASSET_ROOT : SITE_ROOT;
+
+  if (preferredRoot.href !== SITE_ROOT.href) {
+    const page = new URL('./', href).pathname.slice(SITE_ROOT.pathname.length);
+    window.location.replace(new URL(page + search + hash, preferredRoot));
+    return;
+  }
+
+  if (protocol !== 'file:' && pathname.endsWith('/index.html')) {
+    history.replaceState(history.state, '', './' + search + hash);
   }
 
   ensureStylesheet('components/header.css?v=13');
