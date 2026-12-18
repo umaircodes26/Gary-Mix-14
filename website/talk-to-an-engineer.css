@@ -58,15 +58,6 @@ body > .contact-band {
     max-width: 100%;
 }
 
-.socials a:nth-child(2) {
-    background: var(--red-gradient);
-}
-
-.socials a:nth-child(2):hover,
-.socials a:nth-child(2):focus-visible {
-    background: #cd1736;
-}
-
 .footer-contact a,
 .footer-contact span {
     align-self: center;
