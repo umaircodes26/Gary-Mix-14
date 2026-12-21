@@ -6,7 +6,7 @@ const HEADER_FALLBACK = `
   <div class="wrap top-inner">
     <span><b>INDEPENDENT</b> AEROSPACE TESTING &amp; DEVELOPMENT</span>
     <div class="top-contact">
-      <a href="tel:+441865407587"><i class="fa-solid fa-phone" aria-hidden="true"></i> +44 (0)1865 407587</a>
+      <a href="tel:+447964848031"><i class="fa-solid fa-phone" aria-hidden="true"></i> +44 (0)7964 848031</a>
       <span class="dot">·</span>
       <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Abingdon, Oxfordshire</span>
     </div>
@@ -46,7 +46,7 @@ const FOOTER_FALLBACK = `
     </div>
     <div class="contact-actions">
       <a href="mailto:gary@mix14.co.uk" class="button button-dark">EMAIL THE TEAM <span><i class="fa-solid fa-arrow-right arrow-diag" aria-hidden="true"></i></span></a>
-      <a href="tel:+441865407587" class="button button-outline-dark"><i class="fa-solid fa-phone" aria-hidden="true"></i> &nbsp;+44 (0)1865 407587</a>
+      <a href="tel:+447964848031" class="button button-outline-dark"><i class="fa-solid fa-phone" aria-hidden="true"></i> &nbsp;+44 (0)7964 848031</a>
     </div>
   </div>
 </section>
@@ -80,7 +80,7 @@ const FOOTER_FALLBACK = `
       </div>
       <div class="footer-contact">
         <h3>Contact</h3>
-        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+441865407587">+44 (0)1865 407587</a></p>
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+447964848031">+44 (0)7964 848031</a></p>
         <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:gary@mix14.co.uk">gary@mix14.co.uk</a></p>
         <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Unit 112, Culham No1 Site Station Road, Abingdon Oxfordshire OX14 3DA</span></p>
       </div>
@@ -305,8 +305,8 @@ async function initSharedLayout() {
   }
 
   const [headerHtml, footerHtml] = await Promise.all([
-    headerSlot ? loadComponent('components/header.html?v=1', HEADER_FALLBACK) : Promise.resolve(null),
-    footerSlot ? loadComponent('components/footer.html', FOOTER_FALLBACK) : Promise.resolve(null),
+    headerSlot ? loadComponent('components/header.html?v=2', HEADER_FALLBACK) : Promise.resolve(null),
+    footerSlot ? loadComponent('components/footer.html?v=1', FOOTER_FALLBACK) : Promise.resolve(null),
   ]);
 
   if (headerSlot && headerHtml) {
