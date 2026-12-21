@@ -40,8 +40,12 @@
     color: white
 }
 
+.contact-band .button-dark {
+    transition: transform .2s, background-color .3s ease, color .2s, border-color .2s
+}
+
 .contact-band .button-dark:hover {
-    background-color: #000
+    background-color: #505050
 }
 
 .button-outline-dark {
