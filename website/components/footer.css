@@ -40,7 +40,7 @@
     color: white
 }
 
-.contact-band .contact-actions .button-dark[href^="mailto:"]:hover {
+.contact-band .button-dark:hover {
     background-color: #000
 }
 
