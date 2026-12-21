@@ -18,7 +18,16 @@ const HEADER_FALLBACK = `
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     <nav class="main-nav">
       <a href="./" data-nav="home">Home</a>
-      <a href="testing/" data-nav="testing">Testing</a>
+      <div class="testing-nav">
+        <a href="testing/" data-nav="testing">Testing</a>
+        <button class="testing-nav-toggle" type="button" aria-label="Testing submenu" aria-controls="testing-submenu" aria-expanded="false">
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="testing-submenu" id="testing-submenu" hidden>
+          <a href="flammability-testing/">Flammability Testing</a>
+          <a href="material-testing/">Material Testing</a>
+        </div>
+      </div>
       <a href="research-and-development/">R&amp;D</a>
       <a href="our-approach/">Our Approach</a>
       <a href="faqs/">FAQ’s</a>
@@ -150,6 +159,9 @@ function configureHeaderLinks(container) {
     targetNav = navLinks.find((link) => link.pathname === activePath);
   }
   if (targetNav) targetNav.classList.add('active');
+  const pagePath = new URL(page ? page + '/' : './', SITE_ROOT).pathname;
+  navLinks.find((link) => link.closest('.testing-submenu') && link.pathname === pagePath)
+    ?.setAttribute('aria-current', 'page');
 }
 
 function bindSiteLinks() {
@@ -178,15 +190,50 @@ function bindNavigation() {
   const navigation = document.querySelector('.main-nav');
   if (!menuButton || !navigation) return;
 
+  const testingNav = navigation.querySelector('.testing-nav');
+  const testingLink = testingNav.querySelector('[data-nav="testing"]');
+  const submenuToggle = testingNav.querySelector('.testing-nav-toggle');
+  const submenu = testingNav.querySelector('.testing-submenu');
+  const desktopHover = window.matchMedia('(min-width: 981px) and (hover: hover)');
+  const setSubmenuOpen = (isOpen) => {
+    submenu.hidden = !isOpen;
+    submenuToggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  submenuToggle.addEventListener('click', () => setSubmenuOpen(submenu.hidden));
+  testingNav.addEventListener('pointerenter', (event) => {
+    if (desktopHover.matches && event.pointerType !== 'touch') setSubmenuOpen(true);
+  });
+  testingNav.addEventListener('pointerleave', () => {
+    if (desktopHover.matches && !testingNav.querySelector(':focus-visible')) setSubmenuOpen(false);
+  });
+  testingLink.addEventListener('focus', () => {
+    if (desktopHover.matches && testingLink.matches(':focus-visible')) setSubmenuOpen(true);
+  });
+  testingNav.addEventListener('focusout', (event) => {
+    if (desktopHover.matches && !testingNav.contains(event.relatedTarget) && !testingNav.matches(':hover')) {
+      setSubmenuOpen(false);
+    }
+  });
+  testingNav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || submenu.hidden) return;
+    event.preventDefault();
+    (desktopHover.matches ? testingLink : submenuToggle).focus();
+    setSubmenuOpen(false);
+  });
+  desktopHover.addEventListener('change', () => setSubmenuOpen(false));
+
   menuButton.addEventListener('click', () => {
     const isOpen = navigation.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) setSubmenuOpen(false);
   });
 
   navigation.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navigation.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
+      setSubmenuOpen(false);
     });
   });
 }
@@ -238,7 +285,7 @@ async function initSharedLayout() {
     return;
   }
 
-  ensureStylesheet('components/header.css?v=14');
+  ensureStylesheet('components/header.css?v=15');
   ensureStylesheet('components/footer.css?v=16');
 
   let headerSlot = document.getElementById('site-header');
@@ -258,7 +305,7 @@ async function initSharedLayout() {
   }
 
   const [headerHtml, footerHtml] = await Promise.all([
-    headerSlot ? loadComponent('components/header.html', HEADER_FALLBACK) : Promise.resolve(null),
+    headerSlot ? loadComponent('components/header.html?v=1', HEADER_FALLBACK) : Promise.resolve(null),
     footerSlot ? loadComponent('components/footer.html', FOOTER_FALLBACK) : Promise.resolve(null),
   ]);
 
