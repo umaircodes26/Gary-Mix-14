@@ -257,7 +257,7 @@ async function initSharedLayout() {
   }
 
   ensureStylesheet('components/header.css?v=13');
-  ensureStylesheet('components/footer.css?v=12');
+  ensureStylesheet('components/footer.css?v=13');
 
   let headerSlot = document.getElementById('site-header');
   if (!headerSlot && !document.querySelector('header.site-header')) {

@@ -40,9 +40,20 @@
     color: white
 }
 
+.contact-band .contact-actions .button-dark[href^="mailto:"]:hover {
+    background-color: #000
+}
+
 .button-outline-dark {
     border-color: #161616;
     color: #141414
+}
+
+.button-outline-dark:hover,
+.button-outline-dark:focus-visible {
+    background: #141414;
+    border-color: #141414;
+    color: white
 }
 
 .footer,

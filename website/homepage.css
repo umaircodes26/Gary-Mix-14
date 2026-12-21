@@ -42,7 +42,7 @@ body {
     font-size: 17px;
 }
 
-.button-red,
+.button-red:not(:hover):not(:focus-visible),
 .photo-caption {
     background: var(--red-gradient);
 }

@@ -32,7 +32,7 @@ body {
     font-family: inherit;
 }
 
-.button-red,
+.button-red:not(:hover):not(:focus-visible),
 .flame-caption {
     background: var(--red-gradient);
 }
