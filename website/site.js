@@ -243,8 +243,8 @@ function initLazySections() {
 
 async function initSharedLayout() {
   const { hostname, href, pathname, search, hash, protocol } = window.location;
-  const preferredRoot = hostname === 'mix14.web-testlink.com' ? new URL('../', ASSET_ROOT)
-    : hostname === 'umaircodes26.github.io' ? ASSET_ROOT : SITE_ROOT;
+  const usesRootRoutes = hostname === 'mix14.web-testlink.com' || hostname === 'umaircodes26.github.io';
+  const preferredRoot = usesRootRoutes ? new URL('../', ASSET_ROOT) : SITE_ROOT;
 
   if (preferredRoot.href !== SITE_ROOT.href) {
     const page = new URL('./', href).pathname.slice(SITE_ROOT.pathname.length);
