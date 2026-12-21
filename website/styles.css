@@ -74,6 +74,8 @@ a {
 }
 
 .button {
+    position: relative;
+    isolation: isolate;
     min-height: 54px;
     padding: 0 26px;
     display: inline-flex;
@@ -86,7 +88,27 @@ a {
     line-height: 1.2;
     border: 1px solid transparent;
     white-space: nowrap;
-    transition: transform .2s, background .2s, color .2s, border-color .2s
+    transition: transform .2s, color .2s, border-color .2s
+}
+
+.button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ink);
+    opacity: 0;
+    transition: opacity .2s ease
+}
+
+.button:is(:hover, :focus-visible) {
+    border-color: var(--ink);
+    color: white
+}
+
+.button:is(:hover, :focus-visible)::before {
+    opacity: 1
 }
 
 .button:hover {
@@ -107,13 +129,6 @@ a {
     background: var(--red);
     border-color: var(--red);
     color: white
-}
-
-.button-red:hover,
-.button-red:focus-visible {
-    background: transparent;
-    border-color: #171717;
-    color: #171717
 }
 
 .hero {
@@ -184,24 +199,10 @@ a {
     height: 54px
 }
 
-.hero-actions .button-red:hover,
-.hero-actions .button-red:focus-visible {
-    background: rgba(255, 255, 255, .03);
-    border-color: rgba(255, 255, 255, .32);
-    color: white
-}
-
 .button-outline-light {
     border-color: rgba(255, 255, 255, .32);
     color: white;
     background: rgba(255, 255, 255, .03)
-}
-
-.button-outline-light:hover,
-.button-outline-light:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
-    color: white
 }
 
 .proof {
@@ -406,13 +407,6 @@ a {
     height: 53px
 }
 
-.button-outline:hover,
-.button-outline:focus-visible {
-    background: var(--red);
-    border-color: var(--red);
-    color: white
-}
-
 .capabilities {
     background: #141414;
     color: #ddd;
@@ -454,10 +448,11 @@ a {
     transition: border-color .2s, color .2s
 }
 
-.chips span:hover,
-.chips .selected {
-    border-color: var(--red);
-    color: #fff
+@media (hover: hover) {
+    .chips span:hover {
+        border-color: var(--red);
+        color: #fff
+    }
 }
 
 .why {

@@ -257,7 +257,7 @@ async function initSharedLayout() {
   }
 
   ensureStylesheet('components/header.css?v=13');
-  ensureStylesheet('components/footer.css?v=11');
+  ensureStylesheet('components/footer.css?v=12');
 
   let headerSlot = document.getElementById('site-header');
   if (!headerSlot && !document.querySelector('header.site-header')) {
@@ -300,20 +300,20 @@ async function initSharedLayout() {
   initLazySections();
 }
 
-document.querySelectorAll('.accordion button').forEach((button) => {
-  button.addEventListener('click', () => {
-    const item = button.closest('article');
-    const wasOpen = item.classList.contains('open');
-
-    document.querySelectorAll('.accordion article').forEach((row) => {
-      row.classList.remove('open');
-      row.querySelector('button span').innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
+document.querySelectorAll('.accordion').forEach((accordion) => {
+  const questions = accordion.querySelectorAll('button[aria-expanded]');
+  questions.forEach((question) => {
+    question.addEventListener('click', () => {
+      const shouldOpen = question.getAttribute('aria-expanded') === 'false';
+      questions.forEach((button) => {
+        const isOpen = button === question && shouldOpen;
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.closest('article').classList.toggle('open', isOpen);
+        const icon = button.querySelector('span i');
+        icon?.classList.toggle('fa-plus', !isOpen);
+        icon?.classList.toggle('fa-minus', isOpen);
+      });
     });
-
-    if (!wasOpen) {
-      item.classList.add('open');
-      button.querySelector('span').innerHTML = '<i class="fa-solid fa-minus" aria-hidden="true"></i>';
-    }
   });
 });
 

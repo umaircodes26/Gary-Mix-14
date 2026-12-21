@@ -45,13 +45,6 @@
     color: #141414
 }
 
-.button-outline-dark:hover,
-.button-outline-dark:focus-visible {
-    background: #141414;
-    border-color: #141414;
-    color: white
-}
-
 .footer,
 .shared-footer {
     background: #141414;
