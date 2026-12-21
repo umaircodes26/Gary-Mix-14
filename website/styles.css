@@ -31,6 +31,15 @@ a {
     text-decoration: none
 }
 
+:is(.breadcrumb, .breadcrumbs) a[href] {
+    color: #fff;
+    transition: color .3s ease;
+}
+
+:is(.breadcrumb, .breadcrumbs) a[href]:hover {
+    color: var(--red);
+}
+
 .wrap {
     width: min(var(--max), calc(100% - 48px));
     margin-inline: auto
