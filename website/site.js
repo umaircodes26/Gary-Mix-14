@@ -18,15 +18,7 @@ const HEADER_FALLBACK = `
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
     <nav class="main-nav">
       <a href="./" data-nav="home">Home</a>
-      <div class="testing-nav">
-        <a href="testing/" data-nav="testing">Testing</a>
-        <button class="testing-nav-toggle" type="button" aria-label="Testing submenu" aria-controls="testing-submenu" aria-expanded="false">
-          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="testing-submenu" id="testing-submenu">
-          <a href="quality-accreditation/">Quality &amp; Accreditation</a>
-        </div>
-      </div>
+      <a href="testing/" data-nav="testing">Testing</a>
       <a href="research-and-development/">R&amp;D</a>
       <a href="our-approach/">Our Approach</a>
       <a href="faqs/">FAQ’s</a>
@@ -71,8 +63,9 @@ const FOOTER_FALLBACK = `
       </div>
       <div>
         <h3>Explore</h3>
-        <a href="testing/">Flammability testing</a>
-        <a href="material-testing/">Materials testing</a>
+        <a href="flammability-testing/">Flammability Testing</a>
+        <a href="material-testing/">Materials Testing</a>
+        <a href="quality-accreditation/">Quality &amp; Accreditation</a>
         <a href="research-and-development/">Research &amp; development</a>
         <a href="our-approach/">Our approach</a>
       </div>
@@ -132,6 +125,7 @@ function configureHeaderLinks(container) {
   const page = getPageName();
   const testingPages = new Set([
     'testing',
+    'flammability-testing',
     'vertical-burn',
     'horizontal-burn',
     'burn-45-degree',
@@ -141,7 +135,6 @@ function configureHeaderLinks(container) {
     'seat-cushion-oil-burner',
     'smoke-emissions',
     'material-testing',
-    'quality-accreditation',
   ]);
   const navLinks = [...container.querySelectorAll('.main-nav a:not(.button)')];
 
@@ -157,9 +150,6 @@ function configureHeaderLinks(container) {
     targetNav = navLinks.find((link) => link.pathname === activePath);
   }
   if (targetNav) targetNav.classList.add('active');
-  if (page === 'quality-accreditation') {
-    container.querySelector('.testing-submenu a')?.setAttribute('aria-current', 'page');
-  }
 }
 
 function bindSiteLinks() {
@@ -188,29 +178,15 @@ function bindNavigation() {
   const navigation = document.querySelector('.main-nav');
   if (!menuButton || !navigation) return;
 
-  const submenuToggle = navigation.querySelector('.testing-nav-toggle');
-  const closeSubmenu = () => submenuToggle?.setAttribute('aria-expanded', 'false');
-  submenuToggle?.addEventListener('click', () => {
-    const isOpen = submenuToggle.getAttribute('aria-expanded') === 'true';
-    submenuToggle.setAttribute('aria-expanded', String(!isOpen));
-  });
-  navigation.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || submenuToggle?.getAttribute('aria-expanded') !== 'true') return;
-    closeSubmenu();
-    submenuToggle.focus();
-  });
-
   menuButton.addEventListener('click', () => {
     const isOpen = navigation.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(isOpen));
-    if (!isOpen) closeSubmenu();
   });
 
   navigation.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       navigation.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
-      closeSubmenu();
     });
   });
 }
@@ -256,7 +232,13 @@ async function initSharedLayout() {
     history.replaceState(history.state, '', './' + search + hash);
   }
 
-  ensureStylesheet('components/header.css?v=13');
+  if (getPageName() === 'testing' && hash === '#test-list') {
+    const page = protocol === 'file:' ? 'flammability-testing/index.html' : 'flammability-testing/';
+    window.location.replace(new URL(page + search + hash, SITE_ROOT));
+    return;
+  }
+
+  ensureStylesheet('components/header.css?v=14');
   ensureStylesheet('components/footer.css?v=16');
 
   let headerSlot = document.getElementById('site-header');
